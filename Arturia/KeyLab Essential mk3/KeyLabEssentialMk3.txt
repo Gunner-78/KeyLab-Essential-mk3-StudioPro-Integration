@@ -1,0 +1,12 @@
+Arturia KeyLab Essential mk3 (49 / 61 / 88) - community integration.
+
+1. On the keyboard, press Prog until the screen shows "DAW".
+2. Set Receive From and Send To to the keyboard's main port, the one ending in
+   "mk3 MIDI" (e.g. "KL Essential 49 mk3 MIDI").
+   Do not use the MCU/HUI, DIN THRU or ALV ports.
+3. Tick "Default Instrument Input" if this is your main keyboard.
+
+Knobs 1-8 = pan, faders 1-8 = volume of 8 channels (Mixer mode).
+Knob 9 / fader 9 = pan / volume of the selected track.
+Screen buttons: 1 Mixer/Plug-in mode, 2 Arm, 3/4 Bank left/right.
+Main encoder: turn = select track, push = instrument editor. Part = Console.

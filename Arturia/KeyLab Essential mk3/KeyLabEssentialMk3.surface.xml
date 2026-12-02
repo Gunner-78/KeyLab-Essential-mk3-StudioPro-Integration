@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ============================================================================================ -->
+<!-- Arturia KeyLab Essential mk3 - control surface for Fender Studio Pro 8 / Studio One           -->
+<!--                                                                                              -->
+<!-- Keyboard must be in its DAW program (press Prog until the screen says "DAW").                -->
+<!-- All controls below are Control Change on MIDI channel 1 (status channel 0) of the keyboard's -->
+<!-- main USB port. Matched messages are consumed here, so they never reach your instrument       -->
+<!-- tracks; keys, wheels, pedal and pads pass through untouched.                                 -->
+<!--                                                                                              -->
+<!-- Handler classes (KL...) are implemented in KeyLabEssentialMk3Device.js.                      -->
+<!-- Community project - not affiliated with or endorsed by Arturia or Fender.                    -->
+<!-- ============================================================================================ -->
+<ControlSurface>
+
+	<Controls>
+
+		<!-- ==================== ENCODERS 1-8 (CC 96-103, endless, host re-syncs position) ==================== -->
+		<Control name="encoder[0]" title="Encoder 1" type="knob" options="receive transmit public"> <Handler class="KLEncoderHandler" cc="96"/> </Control>
+		<Control name="encoder[1]" title="Encoder 2" type="knob" options="receive transmit public"> <Handler class="KLEncoderHandler" cc="97"/> </Control>
+		<Control name="encoder[2]" title="Encoder 3" type="knob" options="receive transmit public"> <Handler class="KLEncoderHandler" cc="98"/> </Control>
+		<Control name="encoder[3]" title="Encoder 4" type="knob" options="receive transmit public"> <Handler class="KLEncoderHandler" cc="99"/> </Control>
+		<Control name="encoder[4]" title="Encoder 5" type="knob" options="receive transmit public"> <Handler class="KLEncoderHandler" cc="100"/> </Control>
+		<Control name="encoder[5]" title="Encoder 6" type="knob" options="receive transmit public"> <Handler class="KLEncoderHandler" cc="101"/> </Control>
+		<Control name="encoder[6]" title="Encoder 7" type="knob" options="receive transmit public"> <Handler class="KLEncoderHandler" cc="102"/> </Control>
+		<Control name="encoder[7]" title="Encoder 8" type="knob" options="receive transmit public"> <Handler class="KLEncoderHandler" cc="103"/> </Control>
+
+		<!-- ==================== FADERS 1-8 (CC 105-112) ==================== -->
+		<Control name="fader[0]" title="Fader 1" type="fader" options="receive public"> <MidiMessage status="Controller" channel="0" address="105"/> </Control>
+		<Control name="fader[1]" title="Fader 2" type="fader" options="receive public"> <MidiMessage status="Controller" channel="0" address="106"/> </Control>
+		<Control name="fader[2]" title="Fader 3" type="fader" options="receive public"> <MidiMessage status="Controller" channel="0" address="107"/> </Control>
+		<Control name="fader[3]" title="Fader 4" type="fader" options="receive public"> <MidiMessage status="Controller" channel="0" address="108"/> </Control>
+		<Control name="fader[4]" title="Fader 5" type="fader" options="receive public"> <MidiMessage status="Controller" channel="0" address="109"/> </Control>
+		<Control name="fader[5]" title="Fader 6" type="fader" options="receive public"> <MidiMessage status="Controller" channel="0" address="110"/> </Control>
+		<Control name="fader[6]" title="Fader 7" type="fader" options="receive public"> <MidiMessage status="Controller" channel="0" address="111"/> </Control>
+		<Control name="fader[7]" title="Fader 8" type="fader" options="receive public"> <MidiMessage status="Controller" channel="0" address="112"/> </Control>
+
+		<!-- ==================== ENCODER 9 (CC 104) / FADER 9 (CC 113): selected track ==================== -->
+		<Control name="encoder9" title="Encoder 9" type="knob" options="receive transmit"> <Handler class="KLEncoderHandler" cc="104"/> </Control>
+		<Control name="fader9" title="Fader 9" type="fader" options="receive"> <MidiMessage status="Controller" channel="0" address="113"/> </Control>
+
+		<!-- ==================== MAIN ENCODER (CC 116 relative, push = CC 117), PART (CC 119) ==================== -->
+		<Control name="displayEncoder" title="Main Encoder" type="relative" options="receive"> <Handler class="KLRelativeHandler" cc="116"/> </Control>
+		<Control name="displayClick" title="Main Encoder Push" type="trigger" options="receive"> <MidiMessage status="Controller" channel="0" address="117"/> </Control>
+		<Control name="part" title="Part" type="trigger" options="receive"> <MidiMessage status="Controller" channel="0" address="119"/> </Control>
+
+		<!-- ==================== TRANSPORT + COMMAND BUTTONS (127 = press, 0 = release) ==================== -->
+		<Control name="stop" title="Stop" type="trigger" options="receive"> <MidiMessage status="Controller" channel="0" address="20"/> </Control>
+		<Control name="play" title="Play" type="trigger" options="receive"> <MidiMessage status="Controller" channel="0" address="21"/> </Control>
+		<Control name="record" title="Record" type="trigger" options="receive"> <MidiMessage status="Controller" channel="0" address="22"/> </Control>
+		<Control name="tap" title="Tap" type="trigger" options="receive"> <MidiMessage status="Controller" channel="0" address="23"/> </Control>
+		<Control name="loop" title="Loop" type="trigger" options="receive"> <MidiMessage status="Controller" channel="0" address="24"/> </Control>
+		<Control name="rewind" title="Rewind" type="trigger" options="receive"> <MidiMessage status="Controller" channel="0" address="25"/> </Control>
+		<Control name="forward" title="Forward" type="trigger" options="receive"> <MidiMessage status="Controller" channel="0" address="26"/> </Control>
+		<Control name="metronome" title="Metronome" type="trigger" options="receive"> <MidiMessage status="Controller" channel="0" address="27"/> </Control>
+		<Control name="save" title="Save" type="trigger" options="receive"> <MidiMessage status="Controller" channel="0" address="40"/> </Control>
+		<Control name="quantize" title="Quantize" type="trigger" options="receive"> <MidiMessage status="Controller" channel="0" address="41"/> </Control>
+		<Control name="undo" title="Undo" type="trigger" options="receive"> <MidiMessage status="Controller" channel="0" address="42"/> </Control>
+		<Control name="redo" title="Redo" type="trigger" options="receive"> <MidiMessage status="Controller" channel="0" address="43"/> </Control>
+
+		<!-- Context buttons under the screen: 1 = Mixer/Plug-in mode, 2 = Arm, 3/4 = Bank left/right -->
+		<Control name="context[0]" title="Mode" type="button" options="receive"> <MidiMessage status="Controller" channel="0" address="44"/> </Control>
+		<Control name="context[1]" title="Arm" type="trigger" options="receive"> <MidiMessage status="Controller" channel="0" address="45"/> </Control>
+		<Control name="context[2]" title="Bank Left" type="trigger" options="receive"> <MidiMessage status="Controller" channel="0" address="46"/> </Control>
+		<Control name="context[3]" title="Bank Right" type="trigger" options="receive"> <MidiMessage status="Controller" channel="0" address="47"/> </Control>
+
+		<!-- ==================== BUTTON LEDS (RGB, sent as SysEx by the device script) ==================== -->
+		<Control name="playLed" options="transmit"> <Handler class="KLLedHandler" button="21" on="GREEN" off="GREEN_HALF"/> </Control>
+		<Control name="stopLed" options="transmit"> <Handler class="KLLedHandler" button="20" on="WHITE" off="WHITE_HALF" invert="1"/> </Control>
+		<Control name="recordLed" options="transmit"> <Handler class="KLLedHandler" button="22" on="RED" off="RED_HALF"/> </Control>
+		<Control name="loopLed" options="transmit"> <Handler class="KLLedHandler" button="24" on="YELLOW" off="YELLOW_HALF"/> </Control>
+		<Control name="metronomeLed" options="transmit"> <Handler class="KLLedHandler" button="27" on="WHITE" off="WHITE_HALF"/> </Control>
+
+		<!-- ==================== SCREEN: states and text ==================== -->
+		<Control name="modeState" options="transmit"> <Handler class="KLStateHandler" role="pluginMode"/> </Control>
+		<Control name="armState" options="transmit"> <Handler class="KLStateHandler" role="armed"/> </Control>
+		<Control name="trackName" options="transmit"> <Handler class="KLTextHandler" role="trackName"/> </Control>
+		<Control name="encoder9Value" options="transmit"> <Handler class="KLTextHandler" role="paramValue" cc="104"/> </Control>
+		<Control name="fader9Value" options="transmit"> <Handler class="KLTextHandler" role="paramValue" cc="113"/> </Control>
+		<Control name="encName[0]" options="transmit"> <Handler class="KLTextHandler" role="paramName" cc="96"/> </Control>
+		<Control name="encValue[0]" options="transmit"> <Handler class="KLTextHandler" role="paramValue" cc="96"/> </Control>
+		<Control name="encLinkName[0]" options="transmit"> <Handler class="KLTextHandler" role="linkName" cc="96"/> </Control>
+		<Control name="encLinkValue[0]" options="transmit"> <Handler class="KLTextHandler" role="linkValue" cc="96"/> </Control>
+		<Control name="encName[1]" options="transmit"> <Handler class="KLTextHandler" role="paramName" cc="97"/> </Control>
+		<Control name="encValue[1]" options="transmit"> <Handler class="KLTextHandler" role="paramValue" cc="97"/> </Control>
+		<Control name="encLinkName[1]" options="transmit"> <Handler class="KLTextHandler" role="linkName" cc="97"/> </Control>
+		<Control name="encLinkValue[1]" options="transmit"> <Handler class="KLTextHandler" role="linkValue" cc="97"/> </Control>
+		<Control name="encName[2]" options="transmit"> <Handler class="KLTextHandler" role="paramName" cc="98"/> </Control>
+		<Control name="encValue[2]" options="transmit"> <Handler class="KLTextHandler" role="paramValue" cc="98"/> </Control>
+		<Control name="encLinkName[2]" options="transmit"> <Handler class="KLTextHandler" role="linkName" cc="98"/> </Control>
+		<Control name="encLinkValue[2]" options="transmit"> <Handler class="KLTextHandler" role="linkValue" cc="98"/> </Control>
+		<Control name="encName[3]" options="transmit"> <Handler class="KLTextHandler" role="paramName" cc="99"/> </Control>
+		<Control name="encValue[3]" options="transmit"> <Handler class="KLTextHandler" role="paramValue" cc="99"/> </Control>
+		<Control name="encLinkName[3]" options="transmit"> <Handler class="KLTextHandler" role="linkName" cc="99"/> </Control>
+		<Control name="encLinkValue[3]" options="transmit"> <Handler class="KLTextHandler" role="linkValue" cc="99"/> </Control>
+		<Control name="encName[4]" options="transmit"> <Handler class="KLTextHandler" role="paramName" cc="100"/> </Control>
+		<Control name="encValue[4]" options="transmit"> <Handler class="KLTextHandler" role="paramValue" cc="100"/> </Control>
+		<Control name="encLinkName[4]" options="transmit"> <Handler class="KLTextHandler" role="linkName" cc="100"/> </Control>
+		<Control name="encLinkValue[4]" options="transmit"> <Handler class="KLTextHandler" role="linkValue" cc="100"/> </Control>
+		<Control name="encName[5]" options="transmit"> <Handler class="KLTextHandler" role="paramName" cc="101"/> </Control>
+		<Control name="encValue[5]" options="transmit"> <Handler class="KLTextHandler" role="paramValue" cc="101"/> </Control>
+		<Control name="encLinkName[5]" options="transmit"> <Handler class="KLTextHandler" role="linkName" cc="101"/> </Control>
+		<Control name="encLinkValue[5]" options="transmit"> <Handler class="KLTextHandler" role="linkValue" cc="101"/> </Control>
+		<Control name="encName[6]" options="transmit"> <Handler class="KLTextHandler" role="paramName" cc="102"/> </Control>
+		<Control name="encValue[6]" options="transmit"> <Handler class="KLTextHandler" role="paramValue" cc="102"/> </Control>
+		<Control name="encLinkName[6]" options="transmit"> <Handler class="KLTextHandler" role="linkName" cc="102"/> </Control>
+		<Control name="encLinkValue[6]" options="transmit"> <Handler class="KLTextHandler" role="linkValue" cc="102"/> </Control>
+		<Control name="encName[7]" options="transmit"> <Handler class="KLTextHandler" role="paramName" cc="103"/> </Control>
+		<Control name="encValue[7]" options="transmit"> <Handler class="KLTextHandler" role="paramValue" cc="103"/> </Control>
+		<Control name="encLinkName[7]" options="transmit"> <Handler class="KLTextHandler" role="linkName" cc="103"/> </Control>
+		<Control name="encLinkValue[7]" options="transmit"> <Handler class="KLTextHandler" role="linkValue" cc="103"/> </Control>
+		<Control name="faderName[0]" options="transmit"> <Handler class="KLTextHandler" role="paramName" cc="105"/> </Control>
+		<Control name="faderValue[0]" options="transmit"> <Handler class="KLTextHandler" role="paramValue" cc="105"/> </Control>
+		<Control name="faderLinkName[0]" options="transmit"> <Handler class="KLTextHandler" role="linkName" cc="105"/> </Control>
+		<Control name="faderLinkValue[0]" options="transmit"> <Handler class="KLTextHandler" role="linkValue" cc="105"/> </Control>
+		<Control name="faderName[1]" options="transmit"> <Handler class="KLTextHandler" role="paramName" cc="106"/> </Control>
+		<Control name="faderValue[1]" options="transmit"> <Handler class="KLTextHandler" role="paramValue" cc="106"/> </Control>
+		<Control name="faderLinkName[1]" options="transmit"> <Handler class="KLTextHandler" role="linkName" cc="106"/> </Control>
+		<Control name="faderLinkValue[1]" options="transmit"> <Handler class="KLTextHandler" role="linkValue" cc="106"/> </Control>
+		<Control name="faderName[2]" options="transmit"> <Handler class="KLTextHandler" role="paramName" cc="107"/> </Control>
+		<Control name="faderValue[2]" options="transmit"> <Handler class="KLTextHandler" role="paramValue" cc="107"/> </Control>
+		<Control name="faderLinkName[2]" options="transmit"> <Handler class="KLTextHandler" role="linkName" cc="107"/> </Control>
+		<Control name="faderLinkValue[2]" options="transmit"> <Handler class="KLTextHandler" role="linkValue" cc="107"/> </Control>
+		<Control name="faderName[3]" options="transmit"> <Handler class="KLTextHandler" role="paramName" cc="108"/> </Control>
+		<Control name="faderValue[3]" options="transmit"> <Handler class="KLTextHandler" role="paramValue" cc="108"/> </Control>
+		<Control name="faderLinkName[3]" options="transmit"> <Handler class="KLTextHandler" role="linkName" cc="108"/> </Control>
+		<Control name="faderLinkValue[3]" options="transmit"> <Handler class="KLTextHandler" role="linkValue" cc="108"/> </Control>
+		<Control name="faderName[4]" options="transmit"> <Handler class="KLTextHandler" role="paramName" cc="109"/> </Control>
+		<Control name="faderValue[4]" options="transmit"> <Handler class="KLTextHandler" role="paramValue" cc="109"/> </Control>
+		<Control name="faderLinkName[4]" options="transmit"> <Handler class="KLTextHandler" role="linkName" cc="109"/> </Control>
+		<Control name="faderLinkValue[4]" options="transmit"> <Handler class="KLTextHandler" role="linkValue" cc="109"/> </Control>
+		<Control name="faderName[5]" options="transmit"> <Handler class="KLTextHandler" role="paramName" cc="110"/> </Control>
+		<Control name="faderValue[5]" options="transmit"> <Handler class="KLTextHandler" role="paramValue" cc="110"/> </Control>
+		<Control name="faderLinkName[5]" options="transmit"> <Handler class="KLTextHandler" role="linkName" cc="110"/> </Control>
+		<Control name="faderLinkValue[5]" options="transmit"> <Handler class="KLTextHandler" role="linkValue" cc="110"/> </Control>
+		<Control name="faderName[6]" options="transmit"> <Handler class="KLTextHandler" role="paramName" cc="111"/> </Control>
+		<Control name="faderValue[6]" options="transmit"> <Handler class="KLTextHandler" role="paramValue" cc="111"/> </Control>
+		<Control name="faderLinkName[6]" options="transmit"> <Handler class="KLTextHandler" role="linkName" cc="111"/> </Control>
+		<Control name="faderLinkValue[6]" options="transmit"> <Handler class="KLTextHandler" role="linkValue" cc="111"/> </Control>
+		<Control name="faderName[7]" options="transmit"> <Handler class="KLTextHandler" role="paramName" cc="112"/> </Control>
+		<Control name="faderValue[7]" options="transmit"> <Handler class="KLTextHandler" role="paramValue" cc="112"/> </Control>
+		<Control name="faderLinkName[7]" options="transmit"> <Handler class="KLTextHandler" role="linkName" cc="112"/> </Control>
+		<Control name="faderLinkValue[7]" options="transmit"> <Handler class="KLTextHandler" role="linkValue" cc="112"/> </Control>
+
+	</Controls>
+
+	<Mappings>
+
+		<!-- ============================================================================================ -->
+		<!-- CONTROL LINK: encoders 1-8 and faders 1-8 can be assigned to any plug-in parameter.         -->
+		<!-- Open a plug-in, move a knob, click the parameter. In Plug-in mode they do nothing else.      -->
+		<!-- ============================================================================================ -->
+		<GenericMapping>
+			<Bank>
+				<Strip name="encoder[0]">
+					<Value control="encoder[0]" param="value" options="above"/>
+					<String control="encLinkName[0]" param="title"/>
+					<String control="encLinkValue[0]" param="value"/>
+				</Strip>
+				<Strip name="encoder[1]">
+					<Value control="encoder[1]" param="value" options="above"/>
+					<String control="encLinkName[1]" param="title"/>
+					<String control="encLinkValue[1]" param="value"/>
+				</Strip>
+				<Strip name="encoder[2]">
+					<Value control="encoder[2]" param="value" options="above"/>
+					<String control="encLinkName[2]" param="title"/>
+					<String control="encLinkValue[2]" param="value"/>
+				</Strip>
+				<Strip name="encoder[3]">
+					<Value control="encoder[3]" param="value" options="above"/>
+					<String control="encLinkName[3]" param="title"/>
+					<String control="encLinkValue[3]" param="value"/>
+				</Strip>
+				<Strip name="encoder[4]">
+					<Value control="encoder[4]" param="value" options="above"/>
+					<String control="encLinkName[4]" param="title"/>
+					<String control="encLinkValue[4]" param="value"/>
+				</Strip>
+				<Strip name="encoder[5]">
+					<Value control="encoder[5]" param="value" options="above"/>
+					<String control="encLinkName[5]" param="title"/>
+					<String control="encLinkValue[5]" param="value"/>
+				</Strip>
+				<Strip name="encoder[6]">
+					<Value control="encoder[6]" param="value" options="above"/>
+					<String control="encLinkName[6]" param="title"/>
+					<String control="encLinkValue[6]" param="value"/>
+				</Strip>
+				<Strip name="encoder[7]">
+					<Value control="encoder[7]" param="value" options="above"/>
+					<String control="encLinkName[7]" param="title"/>
+					<String control="encLinkValue[7]" param="value"/>
+				</Strip>
+				<Strip name="fader[0]">
+					<Value control="fader[0]" param="value" options="above"/>
+					<String control="faderLinkName[0]" param="title"/>
+					<String control="faderLinkValue[0]" param="value"/>
+				</Strip>
+				<Strip name="fader[1]">
+					<Value control="fader[1]" param="value" options="above"/>
+					<String control="faderLinkName[1]" param="title"/>
+					<String control="faderLinkValue[1]" param="value"/>
+				</Strip>
+				<Strip name="fader[2]">
+					<Value control="fader[2]" param="value" options="above"/>
+					<String control="faderLinkName[2]" param="title"/>
+					<String control="faderLinkValue[2]" param="value"/>
+				</Strip>
+				<Strip name="fader[3]">
+					<Value control="fader[3]" param="value" options="above"/>
+					<String control="faderLinkName[3]" param="title"/>
+					<String control="faderLinkValue[3]" param="value"/>
+				</Strip>
+				<Strip name="fader[4]">
+					<Value control="fader[4]" param="value" options="above"/>
+					<String control="faderLinkName[4]" param="title"/>
+					<String control="faderLinkValue[4]" param="value"/>
+				</Strip>
+				<Strip name="fader[5]">
+					<Value control="fader[5]" param="value" options="above"/>
+					<String control="faderLinkName[5]" param="title"/>
+					<String control="faderLinkValue[5]" param="value"/>
+				</Strip>
+				<Strip name="fader[6]">
+					<Value control="fader[6]" param="value" options="above"/>
+					<String control="faderLinkName[6]" param="title"/>
+					<String control="faderLinkValue[6]" param="value"/>
+				</Strip>
+				<Strip name="fader[7]">
+					<Value control="fader[7]" param="value" options="above"/>
+					<String control="faderLinkName[7]" param="title"/>
+					<String control="faderLinkValue[7]" param="value"/>
+				</Strip>
+			</Bank>
+		</GenericMapping>
+
+		<!-- ============================================================================================ -->
+		<!-- MIXER                                                                                        -->
+		<!-- ============================================================================================ -->
+		<DeviceMapping device="MixerConsole" name="MixerElement">
+
+			<!-- Selected track: fader 9 = volume, encoder 9 = pan, plus name/arm for the screen -->
+			<ScrollBank target="FollowBank" name="FocusBankElement">
+				<Strip>
+					<Value control="fader9" param="volume"/>
+					<Value control="encoder9" param="pan"/>
+					<String control="trackName" param="label"/>
+					<String control="fader9Value" param="volume"/>
+					<String control="encoder9Value" param="pan"/>
+					<Value control="armState" param="recordArmed"/>
+				</Strip>
+			</ScrollBank>
+
+			<!-- 8 channels, paged 8 at a time with context buttons 3 / 4 -->
+			<ScrollBank target="RemoteBank" pagesize="8" name="RemoteBankElement">
+				<foreach variable="$ch" count="8">
+					<Strip>
+						<String control="encName[$ch]" param="label"/>
+						<String control="encValue[$ch]" param="pan"/>
+						<String control="faderName[$ch]" param="label"/>
+						<String control="faderValue[$ch]" param="volume"/>
+						<!-- Mixer mode: knobs = pan, faders = volume. Plug-in mode: released for Control Link. -->
+						<ParamVariant using="@global" param="pluginMode">
+							<Group>
+								<Value control="fader[$ch]" param="volume"/>
+								<Value control="encoder[$ch]" param="pan"/>
+							</Group>
+							<Null/>
+						</ParamVariant>
+					</Strip>
+				</foreach>
+				<ScrollButton control="context[2]" direction="pageleft"/>
+				<ScrollButton control="context[3]" direction="pageright"/>
+			</ScrollBank>
+
+		</DeviceMapping>
+
+		<!-- ============================================================================================ -->
+		<!-- TRANSPORT                                                                                    -->
+		<!-- ============================================================================================ -->
+		<DeviceMapping device="TransportPanel" name="TransportElement">
+			<Command control="play" command.category="Transport" command.name="Toggle Start"/>
+			<Command control="stop" command.category="Transport" command.name="Stop"/>
+			<Command control="record" command.category="Transport" command.name="Record"/>
+			<Command control="loop" command.category="Transport" command.name="Toggle Loop"/>
+			<Command control="rewind" command.category="Transport" command.name="Rewind"/>
+			<Command control="forward" command.category="Transport" command.name="Forward"/>
+			<Command control="tap" command.category="Transport" command.name="Tap Tempo"/>
+			<Command control="metronome" command.category="Transport" command.name="Click"/>
+
+			<Value control="playLed" param="start"/>
+			<Value control="stopLed" param="start"/>
+			<Value control="recordLed" param="record"/>
+			<Value control="loopLed" param="loop"/>
+		</DeviceMapping>
+
+		<DeviceMapping device="Metronome" name="MetronomeElement">
+			<Value control="metronomeLed" param="clickOn"/>
+		</DeviceMapping>
+
+		<!-- ============================================================================================ -->
+		<!-- GLOBAL                                                                                       -->
+		<!-- ============================================================================================ -->
+		<Global>
+			<!-- Context 1: Mixer / Plug-in mode (handled in KeyLabEssentialMk3Component.js) -->
+			<Invoke control="context[0]" onReceive="onModeButton"/>
+			<Value control="modeState" param="pluginMode"/>
+
+			<!-- Context 2: record-arm the selected track(s) -->
+			<Command control="context[1]" command.category="Track" command.name="Arm"/>
+
+			<!-- Save / Quant / Undo / Redo -->
+			<Command control="save" command.category="File" command.name="Save"/>
+			<Command control="quantize" command.category="Event" command.name="Quantize"/>
+			<Command control="undo" command.category="Edit" command.name="Undo"/>
+			<Command control="redo" command.category="Edit" command.name="Redo"/>
+
+			<!-- Main encoder: turn = next / previous track, push = open/close instrument editor -->
+			<Command control="displayEncoder" command.category="Navigation" command.name="Next Track" command2.category="Navigation" command2.name="Previous Track"/>
+			<Command control="displayClick" command.category="Console" command.name="Show Instrument Editor"/>
+
+			<!-- Part: show / hide the Console (mixer) -->
+			<Command control="part" command.category="View" command.name="Console"/>
+		</Global>
+
+	</Mappings>
+
+</ControlSurface>

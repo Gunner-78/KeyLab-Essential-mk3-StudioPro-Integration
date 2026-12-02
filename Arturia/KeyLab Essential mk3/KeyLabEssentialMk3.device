@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Arturia KeyLab Essential mk3 for Fender Studio Pro 8 / Studio One.
+     A keyboard device (plays your instruments) with a built-in control surface.
+     Community project - not affiliated with or endorsed by Arturia or Fender. -->
+<DeviceDefinition
+    classID="{FA7CAC7F-A0C9-451B-9B08-9F7B7555534E}"
+
+    vendor="Arturia"
+    name="KeyLab Essential mk3"
+
+    category="Keyboard"
+
+    nativeCode="JSKeyboardDevice"
+    classFile="KeyLabEssentialMk3Device.js"
+    classFile.functionName="createKeyLabEssentialMk3DeviceInstance"
+
+    scriptFile="KeyLabEssentialMk3Component.js"
+    scriptFile.functionName="createKeyLabEssentialMk3ComponentInstance"
+
+    surfaceFile="KeyLabEssentialMk3.surface.xml"
+    textFile="KeyLabEssentialMk3.txt"
+/>
