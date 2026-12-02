@@ -28,7 +28,7 @@ that run inside Studio Pro. The same files should also load in Studio One 6 and 
   are kept away from your instrument tracks.
 
 ## Install
-
+[![Download Here](https://img.shields.io/badge/Download-Here-brightgreen?style=for-the-badge&logo=github)](https://github.com/Gunner-78/KeyLab-Essential-mk3-StudioPro-Integration/archive/refs/heads/main.zip) 
 1. **Quit Studio Pro.** It only reads device files at startup.
 2. Run the installer:
    - **macOS:** double-click `install-mac.command`. If macOS blocks it, right-click it, choose
