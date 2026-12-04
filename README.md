@@ -5,7 +5,7 @@ Studio Pro controller, the way Arturia's own scripts do for Live, Logic, Cubase,
 Studio. It works on **macOS and Windows 11**, because the scripts are plain JavaScript and XML
 that run inside Studio Pro. The same files should also load in Studio One 6 and 7.
 
-> Community project. Not affiliated with or endorsed by Arturia or Fender.
+> Not affiliated with or endorsed by Arturia or Fender.
 
 ## What you get
 
